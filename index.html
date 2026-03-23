@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>השגרה שלי | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0D9488;
+  --teal-light:#CCFBF1;
+  --pink:#BE185D;
+  --pink-light:#FCE7F3;
+  --blue:#0077B6;
+  --blue-light:#E0F2FE;
+  --dark:#1B2D3E;
+  --gray:#64748B;
+  --bg:#F8FDFC;
+  --card:#FFFFFF;
+  --green:#16A34A;
+  --red:#DC2626;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;overflow-x:hidden}
+.app{max-width:540px;margin:0 auto;padding:24px 20px 100px}
+
+/* Header */
+.header{text-align:center;margin-bottom:28px;animation:fadeIn .5s ease}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;color:var(--teal);box-shadow:0 2px 10px rgba(13,148,136,0.1);margin-bottom:18px}
+.header h1{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.3;margin-bottom:8px}
+.header h1 .c1{color:var(--teal)}
+.header h1 .c2{color:var(--pink)}
+.header h1 .c3{color:var(--blue)}
+.header p{font-size:16px;color:var(--gray);line-height:1.6}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:24px;background:var(--card);border-radius:14px;padding:5px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+.tab{flex:1;padding:11px 8px;border-radius:10px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;transition:all .3s;font-family:'Heebo',sans-serif;border:none;background:transparent;color:var(--gray);-webkit-tap-highlight-color:transparent;line-height:1.3}
+.tab.active{color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.tab[data-tab="0"].active{background:var(--teal)}
+.tab[data-tab="1"].active{background:var(--pink)}
+.tab[data-tab="2"].active{background:var(--blue)}
+.tab:active{transform:scale(.97)}
+
+/* Panels */
+.panel{display:none;animation:fadeUp .35s ease}
+.panel.active{display:block}
+
+/* ═══════════════════ PANEL 0: MY DAY ═══════════════════ */
+.day-intro{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);border-right:3px solid var(--teal);margin-bottom:20px}
+.day-intro p{font-size:15px;line-height:1.7;color:#4a6275}
+.day-intro strong{color:var(--dark)}
+
+.pillars{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.pillar{background:var(--card);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.03);display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;transition:all .3s;-webkit-tap-highlight-color:transparent}
+.pillar:active{transform:scale(.98)}
+.pillar.done{background:#F0FDF9;border:1.5px solid rgba(13,148,136,0.2)}
+.pillar-emoji{font-size:24px;width:36px;text-align:center;flex-shrink:0}
+.pillar-info{flex:1}
+.pillar-name{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:1px}
+.pillar-why{font-size:12px;color:var(--gray);line-height:1.4}
+.pillar-chk{width:28px;height:28px;border-radius:8px;border:2.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-size:13px;color:transparent}
+.pillar.done .pillar-chk{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.day-goal{margin:20px 0}
+.day-goal label{display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.day-goal input{width:100%;padding:14px 18px;border:2px solid #E2E8F0;border-radius:12px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--dark);text-align:right;direction:rtl;background:var(--card);transition:border-color .3s}
+.day-goal input:focus{outline:none;border-color:var(--teal)}
+.day-goal input::placeholder{color:#94A3B8}
+
+.day-progress{text-align:center;margin:20px 0}
+.day-ring{width:100px;height:100px;margin:0 auto 8px}
+.day-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#E2E8F0;stroke-width:8}
+.ring-fill{fill:none;stroke:var(--teal);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.day-count{font-size:22px;font-weight:800;color:var(--dark)}
+.day-msg{font-size:13px;color:var(--gray);margin-top:2px}
+
+/* ═══════════════════ PANEL 1: MY PLACE ═══════════════════ */
+.place-intro{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);border-right:3px solid var(--pink);margin-bottom:20px}
+.place-intro p{font-size:15px;line-height:1.7;color:#4a6275}
+.place-intro strong{color:var(--dark)}
+
+.place-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.place-item{background:var(--card);border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.03);display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;transition:all .3s;-webkit-tap-highlight-color:transparent}
+.place-item:active{transform:scale(.98)}
+.place-item.done{background:#FDF2F8;border:1.5px solid rgba(190,24,93,0.15)}
+.place-item .pillar-chk{border-color:#CBD5E1}
+.place-item.done .pillar-chk{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.place-status{text-align:center;padding:22px 20px;background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.03);margin-bottom:16px;transition:all .4s}
+.place-status.ready{background:linear-gradient(135deg,var(--pink),#9D174D);color:#fff}
+.place-emoji{font-size:36px;margin-bottom:6px}
+.place-title{font-size:18px;font-weight:700}
+.place-desc{font-size:14px;color:var(--gray);margin-top:4px}
+.place-status.ready .place-desc{color:rgba(255,255,255,0.85)}
+
+/* ═══════════════════ PANEL 2: INFO WINDOWS ═══════════════════ */
+.info-intro{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);border-right:3px solid var(--blue);margin-bottom:20px}
+.info-intro p{font-size:15px;line-height:1.7;color:#4a6275}
+.info-intro strong{color:var(--dark)}
+
+.windows{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.win{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.03);padding:22px 20px;text-align:center}
+.win-emoji{font-size:36px;margin-bottom:6px}
+.win-title{font-size:17px;font-weight:700;margin-bottom:2px}
+.win-sub{font-size:12px;color:var(--gray);margin-bottom:14px}
+.win-timer{font-size:48px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;margin:6px 0;transition:color .3s}
+.win-timer.running{color:var(--red)}
+.win-timer.done{color:var(--green)}
+.win-label{font-size:13px;color:var(--gray);margin-bottom:14px}
+.win-btn{padding:12px 28px;border-radius:11px;border:none;font-size:15px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all .3s;-webkit-tap-highlight-color:transparent;color:#fff}
+.win-btn:active{transform:scale(.96)}
+.win-btn.start{background:var(--blue)}
+.win-btn.pause{background:var(--red)}
+.win-btn.finished{background:var(--green)}
+.win-reset{margin-top:8px;padding:8px 18px;border-radius:8px;border:none;font-size:13px;font-family:'Heebo',sans-serif;background:#F1F5F9;color:var(--gray);cursor:pointer;display:none}
+
+/* ═══════════════════ SHARED ═══════════════════ */
+.anchor{text-align:center;padding:22px 20px;background:linear-gradient(135deg,var(--dark),#1E3A4F);border-radius:14px;margin-top:24px;position:relative;overflow:hidden}
+.anchor::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,rgba(13,148,136,0.12) 0%,transparent 55%),radial-gradient(circle at 75% 50%,rgba(190,24,93,0.08) 0%,transparent 55%)}
+.anchor p{position:relative;color:#fff;font-size:16px;font-weight:600;line-height:1.7}
+.anchor .hl-t{color:#2DD4BF}
+.anchor .hl-p{color:#F472B6}
+.anchor .hl-b{color:#38BDF8}
+
+.footer{text-align:center;margin-top:18px;font-size:12px;color:var(--gray)}
+.footer a{color:var(--teal);text-decoration:none;font-weight:600}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.app{padding:20px 14px 80px}.tab{font-size:12px;padding:10px 6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-badge">Israel Trauma Coalition</div>
+    <h1><span class="c1">השגרה</span> <span class="c2">שלי</span></h1>
+    <p>עמודי תווך יומיים, סביבת למידה, וניהול חדשות — במקום אחד</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="0" onclick="showTab(0)">📋 היום שלי</button>
+    <button class="tab" data-tab="1" onclick="showTab(1)">🏠 המקום שלי</button>
+    <button class="tab" data-tab="2" onclick="showTab(2)">📰 חלונות מידע</button>
+  </div>
+
+  <!-- ═══ TAB 0: MY DAY ═══ -->
+  <div class="panel active" id="p0">
+    <div class="day-intro">
+      <p><strong>שגרה היא עוגן נפשי.</strong> לא לוח זמנים מלא — רק 5 דברים קטנים שמחזיקים את היום, גם כשאין מסגרת אקדמית.</p>
+    </div>
+
+    <div class="pillars" id="pillars">
+      <div class="pillar" onclick="togglePillar(this)">
+        <div class="pillar-emoji">☀️</div>
+        <div class="pillar-info">
+          <div class="pillar-name">קמתי בשעה קבועה</div>
+          <div class="pillar-why">גם בימים שאין שיעורים. שגרת קימה מאפסת את השעון הביולוגי.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="pillar" onclick="togglePillar(this)">
+        <div class="pillar-emoji">🍽️</div>
+        <div class="pillar-info">
+          <div class="pillar-name">אכלתי ארוחה סדירה</div>
+          <div class="pillar-why">לא חייב להיות מושלם. משהו שמזין את הגוף — מספיק.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="pillar" onclick="togglePillar(this)">
+        <div class="pillar-emoji">📖</div>
+        <div class="pillar-info">
+          <div class="pillar-name">למדתי בלוק אחד (25 דק׳)</div>
+          <div class="pillar-why">בלוק ממוקד אחד שווה יותר משעות של קריאה מפוזרת.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="pillar" onclick="togglePillar(this)">
+        <div class="pillar-emoji">🚶</div>
+        <div class="pillar-info">
+          <div class="pillar-name">יצאתי מהחדר</div>
+          <div class="pillar-why">גם הליכה קצרה בחוץ משנה את מצב הרוח.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="pillar" onclick="togglePillar(this)">
+        <div class="pillar-emoji">💬</div>
+        <div class="pillar-info">
+          <div class="pillar-name">דיברתי עם מישהו/י</div>
+          <div class="pillar-why">גם שיחה קצרה מפחיתה בידוד. הודעה, טלפון, פנים מול פנים.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+    </div>
+
+    <div class="day-goal">
+      <label>🎯 המטרה הקטנה שלי להיום:</label>
+      <input type="text" id="goalInput" placeholder='"לסיים תרגיל 4 / לשלוח מייל למרצה"'>
+    </div>
+
+    <div class="day-progress">
+      <div class="day-ring">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="42"/>
+          <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+        </svg>
+      </div>
+      <div class="day-count" id="dayCount">0 / 5</div>
+      <div class="day-msg" id="dayMsg">סמנו את עמודי התווך</div>
+    </div>
+
+    <div class="anchor">
+      <p>"מטרה יומית אחת קטנה שמשיגים — <span class="hl-t">מחזירה תחושת מסוגלות ושליטה.</span>"</p>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 1: MY PLACE ═══ -->
+  <div class="panel" id="p1">
+    <div class="place-intro">
+      <p>הכנת המקום היא <strong>ריטואל שמסמן למוח "עכשיו לומדים"</strong>. לא סתם סידור — שער כניסה למיקוד. סמנו כל פריט:</p>
+    </div>
+
+    <div class="place-items" id="placeItems">
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">🔕</div>
+        <div class="pillar-info">
+          <div class="pillar-name">התראות כבויות</div>
+          <div class="pillar-why">חוץ מפיקוד העורף. שאר ההתראות גונבות ריכוז.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">📱</div>
+        <div class="pillar-info">
+          <div class="pillar-name">טלפון הפוך או במגירה</div>
+          <div class="pillar-why">עצם הנוכחות שלו בשדה הראייה מפחיתה ריכוז.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">📝</div>
+        <div class="pillar-info">
+          <div class="pillar-name">דף "דאגות ממתינות" ליד</div>
+          <div class="pillar-why">כל מחשבה מסיחה הולכת לדף. המוח משחרר.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">💧</div>
+        <div class="pillar-info">
+          <div class="pillar-name">כוס מים מלאה</div>
+          <div class="pillar-why">דהידרציה פוגעת בריכוז עוד לפני שמרגישים צמא.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">💡</div>
+        <div class="pillar-info">
+          <div class="pillar-name">תאורה טובה</div>
+          <div class="pillar-why">אור טבעי או חם — לא מסך בחדר חשוך.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+      <div class="place-item" onclick="togglePlace(this)">
+        <div class="pillar-emoji">🎯</div>
+        <div class="pillar-info">
+          <div class="pillar-name">מטרה כתובה למול העיניים</div>
+          <div class="pillar-why">"לסיים פרק X עד שעה Y" — ברורה ומוגבלת בזמן.</div>
+        </div>
+        <div class="pillar-chk">✓</div>
+      </div>
+    </div>
+
+    <div class="place-status" id="placeStatus">
+      <div class="place-emoji" id="placeEmoji">🔒</div>
+      <div class="place-title" id="placeTitle">המקום עוד לא מוכן</div>
+      <div class="place-desc" id="placeDesc">סמנו את כל הפריטים כדי להפעיל מצב למידה</div>
+    </div>
+
+    <div class="anchor">
+      <p>"הסביבה מוכנה. <span class="hl-p">עכשיו אני לומד/ת</span> למשך <span class="hl-p">25 דקות.</span>"</p>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 2: INFO WINDOWS ═══ -->
+  <div class="panel" id="p2">
+    <div class="info-intro">
+      <p><strong>גלילה אינסופית בחדשות מגדילה חרדה.</strong> קבעו שני "חלונות מידע" ביום — בוקר וערב. בשאר הזמן — אתם חופשיים.</p>
+    </div>
+
+    <div class="windows">
+      <div class="win">
+        <div class="win-emoji">🌅</div>
+        <div class="win-title">חלון בוקר</div>
+        <div class="win-sub">15 דקות עדכון — ואז חזרה לשגרה</div>
+        <div class="win-timer" id="t1">15:00</div>
+        <div class="win-label" id="l1">לחצו לפתוח את חלון הבוקר</div>
+        <button class="win-btn start" id="b1" onclick="toggleWin(1)">&#9654; פתיחת חלון</button>
+        <br><button class="win-reset" id="r1" onclick="resetWin(1)">&#8617; איפוס</button>
+      </div>
+      <div class="win">
+        <div class="win-emoji">🌙</div>
+        <div class="win-title">חלון ערב</div>
+        <div class="win-sub">15 דקות עדכון — ואז הכנה לשינה</div>
+        <div class="win-timer" id="t2">15:00</div>
+        <div class="win-label" id="l2">לחצו לפתוח את חלון הערב</div>
+        <button class="win-btn start" id="b2" onclick="toggleWin(2)">&#9654; פתיחת חלון</button>
+        <br><button class="win-reset" id="r2" onclick="resetWin(2)">&#8617; איפוס</button>
+      </div>
+    </div>
+
+    <div class="anchor">
+      <p>"החלון נסגר. <span class="hl-b">עכשיו אני חוזר/ת לשגרה שלי.</span><br>מה שצריך לדעת — אדע. מה שלא דחוף — <span class="hl-b">יחכה.</span>"</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="tel:*5486">*5486</a> · Israel Trauma Coalition · israeltraumacoalition.org
+  </div>
+</div>
+
+<script>
+/* ═══ TABS ═══ */
+function showTab(n){
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===n)});
+  document.querySelectorAll('.panel').forEach(function(p,i){p.classList.toggle('active',i===n)});
+}
+
+/* ═══ MY DAY ═══ */
+var dayMsgs=['סמנו את עמודי התווך','התחלה מצוינת!','ממשיכים!','יותר מחצי — כל הכבוד','כמעט שם!','יום שלם — עשיתם את זה! ✨'];
+function togglePillar(el){el.classList.toggle('done');updateDay()}
+function updateDay(){
+  var d=document.querySelectorAll('.pillar.done').length;
+  var c=263.9;
+  document.getElementById('ringFill').style.strokeDashoffset=c*(1-d/5);
+  document.getElementById('dayCount').textContent=d+' / 5';
+  document.getElementById('dayMsg').textContent=dayMsgs[d];
+}
+
+/* ═══ MY PLACE ═══ */
+function togglePlace(el){el.classList.toggle('done');updatePlace()}
+function updatePlace(){
+  var d=document.querySelectorAll('.place-item.done').length;
+  var total=document.querySelectorAll('.place-item').length;
+  var s=document.getElementById('placeStatus');
+  var e=document.getElementById('placeEmoji');
+  var t=document.getElementById('placeTitle');
+  var desc=document.getElementById('placeDesc');
+  if(d===total){
+    s.classList.add('ready');
+    e.textContent='✅';t.textContent='המקום מוכן — אפשר ללמוד!';
+    desc.textContent='"עכשיו אני לומד/ת למשך 25 דקות."';
+  } else {
+    s.classList.remove('ready');
+    if(d>=4){e.textContent='🔓';t.textContent='כמעט שם!';desc.textContent='עוד '+(total-d)+' ומתחילים';}
+    else if(d>=2){e.textContent='🔧';t.textContent='ממשיכים להכין';desc.textContent=d+' מתוך '+total;}
+    else{e.textContent='🔒';t.textContent='המקום עוד לא מוכן';desc.textContent='סמנו את כל הפריטים כדי להפעיל מצב למידה';}
+  }
+}
+
+/* ═══ INFO WINDOWS ═══ */
+var wt={1:null,2:null},ws={1:900,2:900},wr={1:false,2:false};
+function toggleWin(n){
+  if(ws[n]<=0)return;
+  if(wr[n]){
+    clearInterval(wt[n]);wr[n]=false;
+    document.getElementById('b'+n).innerHTML='&#9654; המשך';
+    document.getElementById('b'+n).className='win-btn start';
+    document.getElementById('l'+n).textContent='מושהה — לחצו להמשיך';
+  } else {
+    wr[n]=true;
+    document.getElementById('b'+n).innerHTML='&#9646;&#9646; השהייה';
+    document.getElementById('b'+n).className='win-btn pause';
+    document.getElementById('l'+n).textContent='החלון פתוח — קראו, עדכנו, סגרו';
+    document.getElementById('t'+n).className='win-timer running';
+    document.getElementById('r'+n).style.display='inline-block';
+    wt[n]=setInterval(function(){
+      ws[n]--;
+      if(ws[n]<=0){
+        clearInterval(wt[n]);wr[n]=false;ws[n]=0;
+        document.getElementById('t'+n).textContent='00:00';
+        document.getElementById('t'+n).className='win-timer done';
+        document.getElementById('b'+n).textContent='✓ החלון נסגר';
+        document.getElementById('b'+n).className='win-btn finished';
+        document.getElementById('l'+n).textContent='חזרו לשגרה — עד החלון הבא';
+      }
+      updWinDisp(n);
+    },1000);
+  }
+}
+function resetWin(n){
+  clearInterval(wt[n]);wr[n]=false;ws[n]=900;
+  document.getElementById('t'+n).textContent='15:00';
+  document.getElementById('t'+n).className='win-timer';
+  document.getElementById('b'+n).innerHTML='&#9654; פתיחת חלון';
+  document.getElementById('b'+n).className='win-btn start';
+  document.getElementById('l'+n).textContent=n===1?'לחצו לפתוח את חלון הבוקר':'לחצו לפתוח את חלון הערב';
+  document.getElementById('r'+n).style.display='none';
+}
+function updWinDisp(n){
+  var m=Math.floor(ws[n]/60),s=ws[n]%60;
+  document.getElementById('t'+n).textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+</script>
+</body>
+</html>
